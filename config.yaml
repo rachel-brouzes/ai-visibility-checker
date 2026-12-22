@@ -1,0 +1,31 @@
+# What to look for in AI answers, and which models to ask.
+
+brand:
+  # Names and domains that count as "us". Matching is case-insensitive.
+  names:
+    - "Fourth House Development"
+    - "Rachel Brouzes"
+  domains:
+    - "fourthhousedevelopment.com"
+
+# Same owner, but a different business. Tracked separately so it never
+# inflates the main numbers.
+related:
+  names:
+    - "Fourth House Yoga"
+  domains:
+    - "fourthhouseyoga.com"
+
+# How many times each question is asked per provider. AI answers vary from
+# run to run, so one answer proves nothing. 3 is the minimum worth trusting.
+repeats: 3
+
+providers:
+  anthropic:
+    # Confirm this model name in your Anthropic console before running.
+    model: "claude-sonnet-5-5"
+    max_searches: 3
+  openai:
+    # Confirm this model name in your OpenAI account before running.
+    # It must be a model that supports the Responses API web_search tool.
+    model: "gpt-6.3-astra"

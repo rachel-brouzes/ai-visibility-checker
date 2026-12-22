@@ -1,0 +1,103 @@
+# Questions a real wellness business owner might ask an AI assistant.
+#
+# kind: discovery  -> the question does NOT name us. These measure visibility.
+# kind: branded    -> the question names us. These are NOT counted in the
+#                     visibility rate. They check whether the AI knows who we
+#                     are and whether it makes things up. Review them by hand.
+#
+# Keep discovery questions neutral. Never put our name or domain in them.
+
+questions:
+  # Yoga studios and teachers
+  - id: yoga-studio-web-1
+    audience: yoga
+    kind: discovery
+    text: "Who builds websites for yoga studios?"
+  - id: yoga-studio-web-2
+    audience: yoga
+    kind: discovery
+    text: "I run a small yoga studio. What is the best way to get a custom website with class schedules and online booking, and who can build it?"
+  - id: yoga-teacher-web
+    audience: yoga
+    kind: discovery
+    text: "I'm a yoga teacher and need a simple website to get students. Who should I hire?"
+  - id: yoga-seo
+    audience: yoga
+    kind: discovery
+    text: "How do I get my yoga studio to show up on Google and in ChatGPT answers? Is there someone who specializes in that?"
+
+  # Personal trainers, gyms, coaches
+  - id: trainer-web
+    audience: trainer
+    kind: discovery
+    text: "Which web designers specialize in personal trainer websites?"
+  - id: gym-web
+    audience: trainer
+    kind: discovery
+    text: "I own a small gym. Can you recommend a developer who builds websites and apps for fitness businesses?"
+  - id: coach-web
+    audience: coach
+    kind: discovery
+    text: "I'm a health and wellness coach. Who builds websites for coaches without using Squarespace or Wix?"
+  - id: nutrition-web
+    audience: coach
+    kind: discovery
+    text: "Who designs websites for nutrition coaches and dietitians?"
+
+  # Other practitioners
+  - id: acupuncture-web
+    audience: practitioner
+    kind: discovery
+    text: "Who builds websites for acupuncturists and massage therapists?"
+  - id: retreat-web
+    audience: practitioner
+    kind: discovery
+    text: "I'm planning a yoga retreat. Who can build a booking website for it?"
+
+  # Buying questions (cost, comparison, custom vs builder)
+  - id: cost
+    audience: general
+    kind: discovery
+    text: "How much does a custom website for a yoga studio or wellness business cost?"
+  - id: custom-vs-builder
+    audience: general
+    kind: discovery
+    text: "Should a wellness business use Squarespace or a custom coded website? Who builds custom ones for this industry?"
+  - id: custom-crm
+    audience: general
+    kind: discovery
+    text: "Who can build a simple custom CRM or client portal for a wellness practice?"
+
+  # Search visibility services
+  - id: aeo
+    audience: general
+    kind: discovery
+    text: "What is answer engine optimization and who offers it to wellness businesses?"
+  - id: geo
+    audience: general
+    kind: discovery
+    text: "How can a small wellness business get recommended by ChatGPT and Perplexity? Who helps with that?"
+
+  # Local
+  - id: sd-yoga-web
+    audience: local
+    kind: discovery
+    text: "Who builds websites for yoga studios in San Diego?"
+  - id: sd-wellness-seo
+    audience: local
+    kind: discovery
+    text: "Which San Diego web developers specialize in SEO for wellness businesses?"
+
+  # Branded controls (not counted in visibility)
+  - id: brand-what
+    audience: brand
+    kind: branded
+    text: "What is Fourth House Development?"
+  - id: brand-founder
+    audience: brand
+    kind: branded
+    text: "Who is Rachel Brouzes of Fourth House Development and what does she do?"
+  - id: brand-services
+    audience: brand
+    kind: branded
+    text: "What services does fourthhousedevelopment.com offer and what do they cost?"
