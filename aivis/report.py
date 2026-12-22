@@ -68,6 +68,7 @@ def summarize(rows: list[dict]) -> dict:
             "retrieved": retrieved,
             "avg_rank": (sum(ranks) / len(ranks)) if ranks else None,
             "rank_n": len(ranks),
+            "first": sum(1 for r in rs if r["analysis"].get("list_rank") == 1),
             "related": sum(r["analysis"]["related_mentioned"] for r in rs),
             "by_audience": {k: tuple(v) for k, v in by_aud.items()},
             "by_question": {k: tuple(v) for k, v in by_q.items()},
@@ -101,8 +102,8 @@ def render_markdown(rows: list[dict], title: str = "AI visibility report", brand
             f"- **Cited as a source:** {fmt_rate(d['cited'], d['n'])}",
             f"- **Appeared in search results at all:** {fmt_rate(d['retrieved'], d['n'])}",
         ]
-        if d["avg_rank"] is not None:
-            lines.append(f"- **Average place in a recommendation list:** {d['avg_rank']:.1f} (from {d['rank_n']} answers that had a list)")
+        if d["first"]:
+            lines.append(f"- **Listed first in a recommendation list:** {d['first']} of {d['n']} answers")
         if d["related"]:
             lines.append(f"- Sister business (Fourth House Yoga) appeared in {d['related']} answers. Not counted above.")
         lines += ["", "By audience:", ""]
@@ -157,12 +158,18 @@ def write_csv(rows: list[dict], path: Path) -> None:
                         a.get("list_rank"), a.get("list_size"), a.get("related_mentioned"), r.get("error")])
 
 
-def build_report(run_dir: Path, brand_domains: set[str] | None = None) -> Path:
+def build_report(run_dir: Path, brand_domains: set[str] | None = None, brand: dict | None = None) -> Path:
+    """Writes report.md, report.html and results.csv. Returns the HTML path."""
+    from .html_report import render_html
+
     rows = read_rows(run_dir / "raw.jsonl")
     md = render_markdown(rows, f"AI visibility report ({run_dir.name})", brand_domains)
-    out = run_dir / "report.md"
-    out.write_text(md, encoding="utf-8")
+    (run_dir / "report.md").write_text(md, encoding="utf-8")
     write_csv(rows, run_dir / "results.csv")
+    brand = brand or {"names": [], "domains": sorted(brand_domains or [])}
+    page = render_html(rows, f"AI visibility report ({run_dir.name})", brand, run_label=run_dir.name)
+    out = run_dir / "report.html"
+    out.write_text(page, encoding="utf-8")
     return out
 
 

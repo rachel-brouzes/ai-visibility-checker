@@ -63,18 +63,18 @@ and so on, in clean logged-out sessions, and paste each answer into a CSV.
 
 ```
 python -m aivis template --out answers.csv      # blank CSV, one row per question per AI
-python -m aivis import answers.csv              # scores it and writes results/manual-<date>/report.md
+python -m aivis import answers.csv              # scores it and writes results/manual-<date>/report.html
 ```
 
 Columns to fill: `answer` (copied exactly), `cited_urls` (links shown as sources, separated by spaces),
 `date`, and `repeat` if you asked the same question more than once. Skipped rows and unanswered
 questions are listed as warnings. Counting uses the same tested detector as API mode.
-One-click version on Windows: download the finished sheet as CSV (its name must contain "answers"), then double-click `import-answers.bat`. It picks the newest answers CSV in Downloads, scores it, and opens the report.
+One-click version on Windows: download the finished sheet as CSV (its name must contain "answers"), then double-click `import-answers.bat`. It picks the newest answers CSV in Downloads, scores it, and opens the HTML report in your browser.
 The person collecting answers must not score them. The code does that.
 
 ## Commands
 
-- `python -m aivis run` asks everything and writes `results/<date>/report.md`, `results.csv`, `raw.jsonl`.
+- `python -m aivis run` asks everything and writes `results/<date>/report.html` (the readable report), plus `report.md`, `results.csv` and `raw.jsonl`.
 - `python -m aivis run --run-id 2026-12-ab` resumes an interrupted run. Failed calls are retried, finished ones are not repeated.
 - `python -m aivis report results/<run>` rebuilds a report from saved data.
 - `python -m aivis compare results/<old> results/<new>` says whether a change is real.
@@ -84,7 +84,8 @@ The person collecting answers must not score them. The code does that.
 1. `questions.yaml`: the test set. `discovery` questions never name you, so they measure whether AI finds you. `branded` questions name you and are only for checking accuracy by hand.
 2. `aivis/providers.py`: one small class per AI, each returning the answer text, the sources it cited, and everything its search returned.
 3. `aivis/detect.py`: decides whether the answer names you (whole-phrase, case-insensitive), cites your domain (exact registrable domain, so look-alike domains do not count), and where you sit in a recommendation list. Your sister business is tracked separately so it cannot inflate the numbers.
-4. `aivis/report.py`: shows every rate as "k of n" with a 95% Wilson range. `compare` only calls a change real when the ranges do not overlap.
+4. `aivis/html_report.py`: a single-file HTML report with no external scripts, so it opens offline and can be attached to an email. All AI text is escaped before display.
+5. `aivis/report.py`: shows every rate as "k of n" with a 95% Wilson range. `compare` only calls a change real when the ranges do not overlap.
 
 ## Limits
 

@@ -82,7 +82,7 @@ def main(argv: list[str] | None = None) -> int:
         run_dir = ROOT / "results" / run_id
         print(f"Run folder: {run_dir}  ({n_calls} calls planned)")
         run(cfg, questions, providers, run_dir, repeats=repeats, workers=args.workers, max_calls=args.max_calls)
-        out = build_report(run_dir, set(cfg["brand"]["domains"]))
+        out = build_report(run_dir, set(cfg["brand"]["domains"]), cfg["brand"])
         print(f"Report written: {out}")
         return 0
 
@@ -119,7 +119,7 @@ def main(argv: list[str] | None = None) -> int:
             return 2
         for w in warns:
             print("WARNING:", w)
-        out = build_report(run_dir, set(cfg["brand"]["domains"]))
+        out = build_report(run_dir, set(cfg["brand"]["domains"]), cfg["brand"])
         print(f"Imported {n} answers. Report written: {out}")
         if args.open:
             try:
@@ -131,7 +131,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.cmd == "report":
         cfg = load_yaml(args.config)
-        out = build_report(Path(args.run_dir), set(cfg["brand"]["domains"]))
+        out = build_report(Path(args.run_dir), set(cfg["brand"]["domains"]), cfg["brand"])
         print(f"Report written: {out}")
         return 0
 
