@@ -21,11 +21,13 @@ MENTION_CASES = [
     ("Rachel Brouzes builds sites for yoga teachers.", True),
     ("See fourthhousedevelopment.com for details.", True),
     ("See https://www.fourthhousedevelopment.com/ai-agents", True),
+    ("Go to fourthhousedevelopment.com.", True),  # full stop at the end of a sentence
     # Must NOT count:
     ("Fourth House Yoga offers classes.", False),
     ("A house development company in the fourth district.", False),
     ("Visit fourthhouseyoga.com", False),
     ("notfourthhousedevelopment.com is unrelated", False),
+    ("Try fourthhousedevelopment.com.evil.net", False),  # look-alike that starts with our domain
     ("Squarespace and Wix are popular.", False),
     ("", False),
 ]

@@ -28,7 +28,7 @@ Next: publish one page per weak audience, re-run in January with two asks per qu
 ## Status (read this first)
 
 - The detector, runner, resume logic, report math and response parsers are
-  covered by 44 automated tests that run offline.
+  covered by 46 automated tests that run offline.
 - The Anthropic and OpenAI providers follow each vendor's published docs as of
   2026-12-14, but they have **not been run against the live APIs yet**. The
   first real run is the real test. If a provider errors, the run records the

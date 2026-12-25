@@ -100,7 +100,7 @@ def analyze(
     text = text or ""
     name_hit = any(_name_pattern(n).search(text) for n in brand.names)
     domain_text_hit = any(
-        re.search(r"(?<![\w.-])(?:www\.)?" + re.escape(d) + r"(?![\w-])", text, re.IGNORECASE)
+        re.search(r"(?<![\w.-])(?:www\.)?" + re.escape(d) + r"(?![\w-]|\.\w)", text, re.IGNORECASE)
         for d in brand.domains
     )
     mentioned = name_hit or domain_text_hit
